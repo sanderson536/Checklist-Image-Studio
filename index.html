@@ -1999,12 +1999,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       let currentRow = [];
 
       chars.forEach((char, idx) => {
-        const cleanGroup = (char.group || '').trim();
-        const prevChar = idx > 0 ? chars[idx - 1] : null;
-        const prevGroup = prevChar ? (prevChar.group || '').trim() : '';
-        const isGroupStart = Boolean(cleanGroup) && cleanGroup.toLowerCase() !== prevGroup.toLowerCase();
-
-        if (currentRow.length > 0 && (currentRow.length >= cols || (isGroupStart && char.groupNewRow))) {
+        if (currentRow.length > 0 && (currentRow.length >= cols || char.groupNewRow)) {
           rows.push(currentRow);
           currentRow = [];
         }
@@ -2681,10 +2676,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         const realIndex = state.characters.findIndex(item => item.id === char.id);
         const rarityInfo = RARITY_CONFIG[char.rarity] || RARITY_CONFIG.common;
         const cleanGroup = (char.group || '').trim();
-        const prevChar = realIndex > 0 ? state.characters[realIndex - 1] : null;
-        const prevGroup = prevChar ? (prevChar.group || '').trim() : '';
-        const isGroupStart = Boolean(cleanGroup) && cleanGroup.toLowerCase() !== prevGroup.toLowerCase();
-        const isGroupOnNewRow = isGroupStart && Boolean(char.groupNewRow);
+        const isGroupOnNewRow = Boolean(char.groupNewRow);
         const isFramingOpen = expandedFramingCardId === char.id;
         const zoomVal = char.zoom || 1;
         const offXVal = char.offsetX || 0;
@@ -2753,25 +2745,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <input type="text" value="${escapeHtml(char.group || '')}" data-id="${char.id}" placeholder="Group (e.g. Aladdin)"
                     class="char-group-input w-28 sm:w-32 px-2 py-0.5 rounded-md border border-slate-200 bg-slate-50/70 text-[11px] font-semibold text-slate-800 focus:bg-white focus:outline-none focus:ring-1 focus:ring-rose-500" />
 
-                  ${cleanGroup ? `
-                    <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-bold cursor-pointer select-none ${
-                      isGroupOnNewRow
-                        ? 'bg-indigo-50 border-indigo-300 text-indigo-800'
-                        : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
-                    }" title="Start this group on a fresh row so all cards stay together">
-                      <input type="checkbox" data-id="${char.id}" ${isGroupOnNewRow ? 'checked' : ''} class="char-group-newrow-cb accent-indigo-600 rounded" />
-                      <span>New Row</span>
-                    </label>
+                  <label class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-bold cursor-pointer select-none ${
+                    isGroupOnNewRow
+                      ? 'bg-indigo-50 border-indigo-300 text-indigo-800'
+                      : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100'
+                  }" title="Start this card on a fresh row">
+                    <input type="checkbox" data-id="${char.id}" ${isGroupOnNewRow ? 'checked' : ''} class="char-group-newrow-cb accent-indigo-600 rounded" />
+                    <span>New Row</span>
+                  </label>
 
-                    ${realIndex < state.characters.length - 1 ? `
-                      <div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 text-[10px] text-slate-600" title="Copy this group name to the next cards">
-                        <span>+Next</span>
-                        <input type="number" min="1" max="20" value="3" data-id="${char.id}" class="char-group-batch-count w-8 text-center font-bold bg-white border border-slate-200 rounded text-[10px] py-0" />
-                        <button type="button" data-id="${char.id}" class="char-group-batch-btn px-1.5 py-0 rounded bg-slate-800 hover:bg-slate-900 text-white font-bold text-[10px] transition">
-                          Apply
-                        </button>
-                      </div>
-                    ` : ''}
+                  ${cleanGroup && realIndex < state.characters.length - 1 ? `
+                    <div class="inline-flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-md px-1.5 py-0.5 text-[10px] text-slate-600" title="Copy this group name to the next cards">
+                      <span>+Next</span>
+                      <input type="number" min="1" max="20" value="3" data-id="${char.id}" class="char-group-batch-count w-8 text-center font-bold bg-white border border-slate-200 rounded text-[10px] py-0" />
+                      <button type="button" data-id="${char.id}" class="char-group-batch-btn px-1.5 py-0 rounded bg-slate-800 hover:bg-slate-900 text-white font-bold text-[10px] transition">
+                        Apply
+                      </button>
+                    </div>
                   ` : ''}
                 </div>
               </div>
