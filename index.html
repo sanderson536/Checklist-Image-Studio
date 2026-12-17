@@ -1,9 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIwNTE4NTY0OTc4MjQ1ODk4NTkyOSIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzM5MzU5NTExODFjNzY0N2FfaW5kZXguaHRtbC0yMDgifSwiZXhwIjoxNzk3MTk2ODgwLCJpYXQiOjE3OTcxOTMyODAsImFsZyI6IlJTMjU2In0.oV6E7RzYOnNgjFMWAV8a1O5H1Sy87HM_v9oGhrNbdABnE98H6VTaDfjHytG-txxkWaREwKLQFwdj1qcgndEBV3ayUeearVoH0QsORNat3rEH9LG6Kgl9Cwyn5mbl3y0-DXiaPRMqSRol-FkbADdST_UWRS8GvWORDSkn-AueOsv6GoOpsE3uzB6SySHLD9ySNHQzoMNRlIM_IQ_CfL2NhOAyHcaD6QsN8N-jU5rTPh91IncTVVcnYasukFpqMioter9nMqkf_EDMfeMxgdivLH5Ih8TaGCsLhO6bpfEJf7Aw4M-iFwtz6a1PnFFZcDjGw3puCqm1FmvAi_u26qTW5g","c_3935951181c7647a_index.html-208")</script><script data-bard-client-injected="true">
+<html lang="en"><head><script data-bard-client-injected="true">
   document.addEventListener('input', (event) => {
     if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
       const clonedDoc = document.cloneNode(true);
@@ -82,53 +78,6 @@
 
     event.preventDefault();
   }, {capture: true, passive: false});
-})();</script><script data-bard-client-injected="true">(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
-  }
-  window.firebaseAuthBridgeScriptLoaded = true;
-
-  let nextTokenPromiseId = 0;
-
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
-
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
-    }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
-  };
 })();</script><script data-bard-client-injected="true">
 let realOriginalGetUserMedia = null;
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -817,8 +766,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 })();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Checklist Image Studio v1.5 - Create and export high-resolution Your Choice collectible figurine checklists.">
-  <title>Checklist Image Studio v1.5</title>
+  <meta name="description" content="Checklist Image Studio v1.6 - Create and export high-resolution Your Choice collectible figurine checklists.">
+  <title>Checklist Image Studio v1.6</title>
 
   <!-- External HTTPS CDNs (100% GitHub Pages compatible, zero relative asset paths) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -903,7 +852,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               Checklist Image Studio
             </h1>
             <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-white tracking-wide">
-              v1.5
+              v1.6
             </span>
             <span id="dbStatusBadge" class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200" title="Auto-saves large 100-figure sets locally in IndexedDB">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
@@ -916,7 +865,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
       <!-- Save / Load / Deploy / Export Actions -->
       <div class="flex flex-wrap items-center gap-2">
-        <button id="resetDefaultsBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-700 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition" title="Reset settings and sample cards to v1.5 defaults">
+        <button id="resetDefaultsBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-700 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition" title="Reset settings and sample cards to v1.6 defaults">
           <span>Reset</span>
         </button>
 
@@ -1126,6 +1075,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                   <input type="checkbox" id="showLegendExclusive" checked="" class="accent-rose-600 rounded">
                   <span>Exclusive</span>
                 </label>
+                <label class="inline-flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" id="showLegendBonus" checked="" class="accent-rose-600 rounded">
+                  <span>Bonus</span>
+                </label>
               </div>
             </div>
           </div>
@@ -1328,6 +1281,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-xs border-2 border-[#B81D65] bg-white"></span>Special Ed.</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-xs border-2 border-[#EAB308] bg-white"></span>Limited Ed.</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-xs border-2 border-[#F97316] bg-white"></span>Exclusive</span>
+            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded-xs border-2 border-[#EAB308] bg-white"></span>Bonus</span>
           </div>
         </div>
 
@@ -1383,11 +1337,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     /* ============================================================================
        1. CONFIG — Application Constants & Rarity Palette
        ============================================================================ */
-    const APP_VERSION = '1.5';
+    const APP_VERSION = '1.6';
     const DB_NAME = 'ChecklistStudioDB';
     const DB_VERSION = 1;
     const DB_STORE = 'projects';
-    const DB_KEY = 'autosave_v15';
+    const DB_KEY = 'autosave_v16';
     const LEGACY_STORAGE_KEY = 'collectible_checklist_studio_v1';
     const MAX_CHARACTERS = 100;
 
@@ -1421,6 +1375,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         label: 'EXCLUSIVE',
         borderColor: '#F97316', // Vibrant Orange
         pillBg: 'bg-orange-50 text-[#9A3412] border-[#F97316]'
+      },
+      bonus: {
+        label: 'BONUS',
+        borderColor: '#EAB308', // Vibrant Yellow
+        pillBg: 'bg-yellow-50 text-[#854D0E] border-[#EAB308]'
       }
     };
 
@@ -1448,7 +1407,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           ultra_rare: true,
           special_edition: true,
           limited: true,
-          exclusive: true
+          exclusive: true,
+          bonus: true
         },
         headerFont: 'Bebas Neue',
         cardFont: 'Poppins',
@@ -1847,7 +1807,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         ultra_rare: true,
         special_edition: true,
         limited: true,
-        exclusive: true
+        exclusive: true,
+        bonus: true
       };
       const allItems = [
         { key: 'common', label: 'COMMON', color: RARITY_CONFIG.common.borderColor },
@@ -1855,17 +1816,19 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         { key: 'ultra_rare', label: 'ULTRA RARE', color: RARITY_CONFIG.ultra_rare.borderColor },
         { key: 'special_edition', label: 'SPECIAL EDITION', color: RARITY_CONFIG.special_edition.borderColor },
         { key: 'limited', label: 'LIMITED EDITION', color: RARITY_CONFIG.limited.borderColor },
-        { key: 'exclusive', label: 'EXCLUSIVE', color: RARITY_CONFIG.exclusive.borderColor }
+        { key: 'exclusive', label: 'EXCLUSIVE', color: RARITY_CONFIG.exclusive.borderColor },
+        { key: 'bonus', label: 'BONUS', color: RARITY_CONFIG.bonus.borderColor }
       ];
       const items = allItems.filter(item => vis[item.key] !== false);
       if (items.length === 0) return;
 
-      const isSixItems = items.length >= 6;
+      const isSevenItems = items.length >= 7;
+      const isSixItems = items.length === 6;
       const isFiveItems = items.length === 5;
-      const fontSize = isSixItems ? 11.5 : (isFiveItems ? 13 : 15);
-      const boxSize = isSixItems ? 14 : (isFiveItems ? 16 : 18);
-      const boxTextGap = isSixItems ? 5 : (isFiveItems ? 6 : 7);
-      const itemGap = isSixItems ? 9 : (isFiveItems ? 12 : 16);
+      const fontSize = isSevenItems ? 10.5 : (isSixItems ? 11.5 : (isFiveItems ? 13 : 15));
+      const boxSize = isSevenItems ? 13 : (isSixItems ? 14 : (isFiveItems ? 16 : 18));
+      const boxTextGap = isSevenItems ? 4 : (isSixItems ? 5 : (isFiveItems ? 6 : 7));
+      const itemGap = isSevenItems ? 7 : (isSixItems ? 9 : (isFiveItems ? 12 : 16));
 
       targetCtx.save();
       targetCtx.font = `800 ${fontSize}px Inter, sans-serif`;
@@ -2757,6 +2720,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <option value="special_edition" ${char.rarity === 'special_edition' ? 'selected' : ''}>Special Edition</option>
                     <option value="limited" ${char.rarity === 'limited' ? 'selected' : ''}>Limited Edition</option>
                     <option value="exclusive" ${char.rarity === 'exclusive' ? 'selected' : ''}>Exclusive</option>
+                    <option value="bonus" ${char.rarity === 'bonus' ? 'selected' : ''}>Bonus</option>
                   </select>
 
                   ${state.enableWaves ? `
@@ -2916,7 +2880,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         ultra_rare: true,
         special_edition: true,
         limited: true,
-        exclusive: true
+        exclusive: true,
+        bonus: true
       };
       document.getElementById('showLegendCommon').checked = vis.common !== false;
       document.getElementById('showLegendRare').checked = vis.rare !== false;
@@ -2924,6 +2889,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       document.getElementById('showLegendSpecial').checked = vis.special_edition !== false;
       document.getElementById('showLegendLimited').checked = vis.limited !== false;
       document.getElementById('showLegendExclusive').checked = vis.exclusive !== false;
+      document.getElementById('showLegendBonus').checked = vis.bonus !== false;
 
       document.getElementById('headerFontSelect').value = state.headerFont || 'Bebas Neue';
       document.getElementById('cardFontSelect').value = state.cardFont || 'Poppins';
@@ -3104,8 +3070,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       state.legendBarText = e.target.value;
       updateAll(false);
     });
-
-    ['showLegendCommon', 'showLegendRare', 'showLegendUltra', 'showLegendSpecial', 'showLegendLimited', 'showLegendExclusive'].forEach(elId => {
+    ['showLegendCommon', 'showLegendRare', 'showLegendUltra', 'showLegendSpecial', 'showLegendLimited', 'showLegendExclusive', 'showLegendBonus'].forEach(elId => {
       document.getElementById(elId).addEventListener('change', () => {
         state.legendVisibility = {
           common: document.getElementById('showLegendCommon').checked,
@@ -3113,7 +3078,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           ultra_rare: document.getElementById('showLegendUltra').checked,
           special_edition: document.getElementById('showLegendSpecial').checked,
           limited: document.getElementById('showLegendLimited').checked,
-          exclusive: document.getElementById('showLegendExclusive').checked
+          exclusive: document.getElementById('showLegendExclusive').checked,
+          bonus: document.getElementById('showLegendBonus').checked
         };
         updateAll(false);
       });
@@ -3584,10 +3550,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     });
 
-    // Reset to v1.5 Defaults (clears IndexedDB cleanly)
+    // Reset to v1.6 Defaults (clears IndexedDB cleanly)
     document.getElementById('resetDefaultsBtn').addEventListener('click', () => {
       showConfirmDialog(
-        'Reset to v1.5 Defaults?',
+        'Reset to v1.6 Defaults?',
         'This will clear your IndexedDB auto-save and restore the default theme settings and sample characters.',
         async () => {
           try {
@@ -3602,7 +3568,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           initDefaultSampleState();
           syncInputsFromState();
           updateAll(true);
-          showToast('Reset to v1.5 defaults', '🔄');
+          showToast('Reset to v1.6 defaults', '🔄');
         }
       );
     });
@@ -3676,7 +3642,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       }
     });
 
-    // Normalize loaded save state (supports v1.0 through v1.5 saves seamlessly)
+    // Normalize loaded save state (supports v1.0 through v1.6 saves seamlessly)
     function hydrateLoadedState(parsed) {
       const defaults = getDefaultState();
       return {
@@ -3755,19 +3721,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (!loadedData) {
         try {
           const db = await ChecklistDB.open();
-          loadedData = await new Promise((resolve) => {
-            const tx = db.transaction(DB_STORE, 'readonly');
-            const req = tx.objectStore(DB_STORE).get('autosave_v14');
-            req.onsuccess = () => resolve(req.result || null);
-            req.onerror = () => resolve(null);
-          });
-          if (!loadedData) {
+          const legacyKeys = ['autosave_v15', 'autosave_v14', 'autosave_v13'];
+          for (const key of legacyKeys) {
             loadedData = await new Promise((resolve) => {
               const tx = db.transaction(DB_STORE, 'readonly');
-              const req = tx.objectStore(DB_STORE).get('autosave_v13');
+              const req = tx.objectStore(DB_STORE).get(key);
               req.onsuccess = () => resolve(req.result || null);
               req.onerror = () => resolve(null);
             });
+            if (loadedData) break;
           }
         } catch (e) {}
       }
